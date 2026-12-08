@@ -15,8 +15,8 @@ export default function Projects({ projects }: { projects: Project[] }) {
   const visible = filter === "Todos" ? projects : projects.filter((p) => p.category === filter)
 
   return (
-    <section id="projetos" className="mx-auto mt-4 max-w-xl px-4">
-      <div role="tablist" aria-label="Filtrar projetos" className="flex border-t border-border">
+    <section id="projetos" className="min-w-0">
+      <div role="tablist" aria-label="Filtrar projetos" className="flex overflow-x-auto rounded-2xl border border-border bg-card px-2">
         {filters.map((f) => (
           <button
             key={f}
@@ -24,8 +24,8 @@ export default function Projects({ projects }: { projects: Project[] }) {
             aria-selected={filter === f}
             onClick={() => setFilter(f)}
             className={cn(
-              "-mt-px flex flex-1 items-center justify-center gap-1.5 border-t py-3 text-xs font-semibold uppercase tracking-wider transition",
-              filter === f ? "border-foreground text-foreground" : "border-transparent text-muted-foreground",
+              "flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-3 text-xs font-semibold uppercase tracking-wider transition",
+              filter === f ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {f === "Todos" && <Grid3x3 size={14} />} {f}
@@ -33,7 +33,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
         ))}
       </div>
 
-      <div className="space-y-5 py-4">
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
         {visible.map((project) => (
           <ProjectCard key={project.title} {...project} />
         ))}

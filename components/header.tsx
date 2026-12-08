@@ -23,7 +23,7 @@ export default function Header() {
         "border-b border-border bg-background/90 backdrop-blur-xl",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <a href="#inicio" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <Image
             src={profile.avatar}
@@ -66,7 +66,7 @@ export default function Header() {
           open ? "block" : "hidden",
         )}
       >
-        <nav aria-label="Mobile" className="mx-auto flex max-w-xl flex-col gap-1 px-4 py-3">
+        <nav aria-label="Mobile" className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3">
           {navItems.map((item) => (
             <a
               key={item.href}

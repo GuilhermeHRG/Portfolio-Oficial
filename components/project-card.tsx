@@ -26,7 +26,7 @@ export default function ProjectCard({ title, description, image, tags, category,
             src={image}
             alt={`Captura do projeto ${title}`}
             fill
-            sizes="(min-width: 640px) 576px, 100vw"
+            sizes="(min-width: 640px) 360px, 100vw"
             className="object-cover object-top"
           />
         ) : (
